@@ -5,7 +5,7 @@ Manifold Projection and Asymmetric Potential Well: Cognitive Dynamics Framework
 > This repository contains the reference simulation code for the X‑S‑MERA theoretical framework.
 > Author: [zjg]
 >
-> Current version: **v1.6.52**（2026-11-02） · Tests: **473 passed** · License: **MIT**
+> Current version: **v1.6.55**（2026-11-03） · Tests: **473 passed**（2026-12-01 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
 >
 > 测试数为**含 numpy 环境**（CI 的 `requirements.txt`）下的全套计数；本机若缺
 > numpy，11 个历史模块（LE 内核 / relay / R2–R4 / A0 / A9 / A10 / T1-d / ΔT）
@@ -30,10 +30,10 @@ external engineering defects. The LE (Life–Environment) prototype extends the 
 | R3-v2 案例库定量升级（S3 流感 / S5 鳕鱼，公开数据集 + 七条预注册判据） | ✅ 已实现（v1.6.1），14 项测试；**全套回归 134 项通过** |
 | 认知架构仿真（流形投影 + 非对称势阱，T1–T6 自证伪测试） | ✅ **已落地（v1.6.40）**：`src/kernel.py`（见下行）；内核级自证伪 T-affine/T-gauge 已实现，T1–T6 实验臂登记下一迭代 |
 | **认知架构内核 `src/kernel.py`** | ✅ 已实现（v1.6.40）。状态(E,U)+规范固定参数+仿射积分器+A_D⁺的g(U)结构约束；T-affine/T-gauge 内核级自证伪；D-SCALE 三值判别接口（R34 禁区 {|β̂|≤z·SE}）；R23 输出适配器（to_r23_json + ρ_res>ρ_exp 走向）。14 项测试（`tests/test_kernel.py`）。诚实边界：数值原型非经验验证；A_D 未证（B-B22）+单一驱动附款（S2，调用方契约）；快思维本体不可测（Q0）；g(U)形式是约定（R45）；读数条件于 A_D 与声明的尺度 |
-| LE 公理体系 Lean4 形式化工程 `formal/` | ✅ 已通过 Lean 4.14.0 内核类型检查（wasm 运行时；native lake 见 formal/README.md） |
+| LE 公理体系 Lean4 形式化工程 `formal/` | ✅ 已通过 Lean 4.35.0 内核类型检查（native `lake build` 全绿、无 sorry；见 formal/README.md） |
 | LICENSE | ✅ MIT（见 `LICENSE`）；release 待发布 |
 | CITATION | ✅ `CITATION.cff` 已补 |
-| **XS 框架理论文档集** `docs/xs-framework/`（v3.1 认知框架主线 + v3.0 统一版 + 8 月稿与审计 + v3.4 新增） | ✅ 已入库，**35 篇**（v1.6.6 主线 19 篇 + 8 月存档 6 篇 + v3.4 新增 10 篇；最新 `35-v3.4-cognitive-dynamics-structure.md` 认知系统的动力学结构·理论重构 v4.0，v1.6.42）；索引见该目录 `README.md` |
+| **XS 框架理论文档集** `docs/xs-framework/`（v3.1 认知框架主线 + v3.0 统一版 + 8 月稿与审计 + v3.4 新增） | ✅ 已入库，**37 篇**（v1.6.6 主线 19 篇 + 8 月存档 6 篇 + v3.4 新增 12 篇；最新 `37-v3.4-dialogue-mechanism.md` 两系统对话机制，含 §8 数学-物理对话五档实例，v1.6.55；前篇 `36-v3.4-macro-theory.md` 宏论 v1.6.53、`35-v3.4-cognitive-dynamics-structure.md` 理论重构 v4.0 v1.6.42）；索引见该目录 `README.md` |
 | **R18 双约束失效可分离性实验** `experiments/r18_dual_constraint/` | ✅ 已实现（v1.6.2），7 项测试；报告见该目录 `report.md` |
 | **R19 U/Psi 桥一致性检验** `experiments/r19_bridge/` | ✅ 已实现（v1.6.3），7 项测试 |
 | **R21 内约束强度 = O_adm 剪枝量** `experiments/r21_constraint_specificity/` | ✅ 已实现（v1.6.3），7 项测试 |
@@ -79,11 +79,13 @@ x-s-mera/
 │   ├── r3_case_upgrade.py            # R3-v2 案例升级：S3/S5 公开数据集 + 预注册判据
 │   ├── r4_component_attribution.py   # R4：A8/D17 分量归类（K1→K2→K3）
 │   ├── tp_temporal_potential.py      # ΔT：时间势差 TP 谓词操作化（Adler 锚定）
-│   └── kernel.py                 # ⏳ 计划中：认知架构内核（快慢耦合非对称势阱），当前不在仓库
+│   └── kernel.py                 # ✅ 已落地（v1.6.40）：仿射积分器 + A_D+ g(U) + D-SCALE 判别 + R23 适配器
 ├── experiments/                  # 每个 src 模块对应的出图脚本（sim_*/r*_*.py）
 │   ├── a5_generics/              # A5：generics 一般性证明（1 脚本 + 结果 json + proof.md）
-│   ├── a7_core_min/          # A7：核心最小化（1 脚本 + core_table.json + README）│   ├── r18_dual_constraint/      # R18：双约束失效可分离性（5 脚本 + 5 json + report.md）
-│   ├── a13_first_case/       # A13：第一例对应探索（1 脚本 + 对照 json + README）│   ├── r19_bridge/               # R19：U/Psi 桥的双速率分解一致性检验（1 脚本 + json + report.md）
+│   ├── a7_core_min/              # A7：核心最小化（1 脚本 + core_table.json + README）
+│   ├── r18_dual_constraint/      # R18：双约束失效可分离性（5 脚本 + 5 json + report.md）
+│   ├── a13_first_case/           # A13：第一例对应探索（1 脚本 + 对照 json + README）
+│   ├── r19_bridge/               # R19：U/Psi 桥的双速率分解一致性检验（1 脚本 + json + report.md）
 │   ├── r21_constraint_specificity/  # R21：内约束强度 = O_adm 剪枝量（3 脚本 + 3 json + report.md）
 │   ├── r27_biphasic/             # R27：双相形状 X 单调 / M 单峰（1 脚本 + json + report.md）
 │   ├── r28_micro_reversal/       # R28：微观回落 / 多峰 / 局部-全局收敛（1 脚本 + json + report.md）
@@ -92,12 +94,11 @@ x-s-mera/
 │   ├── r33_clevel_closure/       # R33：C 级闭合实测（1 脚本 + 结果 json）
 │   ├── r34_vertex_band/          # R34：ρ=1 顶点容差带（1 脚本 + 结果 json）
 │   └── r42_dscale_eta/           # R-042：D-SCALE 对 η 参数敏感性扫描（1 脚本 + 结果 json + 运行留档）
-├── tests/                        # 473 项单元测试，全过（v1.6.52 实测）
+├── tests/                        # 473 项单元测试，全过（2026-12-01 实测 473 passed / 198 s）
 ├── docs/
 │   ├── experiment_manual.md      # 实验手册（§5 LE 耦合实验、§6 中继链实验）
-│   ├── xs-framework/             # XS 框架理论文档集（16 篇，含 v3.1 认知框架主线）
-│   │   └── README.md             # 索引：版本线、U1 取代纪律、缺口表、与代码层对应
-│   └── summary_theory.md         # ⏳ 计划中：理论摘要，当前不在仓库
+│   └── xs-framework/             # XS 框架理论文档集（37 篇，含 v3.1 主线与 v3.4 新增）
+│       └── README.md             # 索引：版本线、U1 取代纪律、缺口表、与代码层对应
 ├── formal/                       # G1-a：LE 公理体系 Lean4 形式化（L1 对象层 Horn 骨架编码）
 │   ├── Formal/                   # Basic（谓词骨架）/ Axioms / Corollaries / AttackSurface
 │   ├── GAPS.md                   # 编码暴露的公理缺口 B1/B2/B3/C4-full 与候选桥接
@@ -119,7 +120,7 @@ python -m venv .venv
 # source .venv/bin/activate && pip install -r requirements.txt   # Linux/macOS
 
 python experiments/sim_le_coupling.py     # 出图 + 分段统计摘要
-python -m pytest tests/ -v                # 473 tests（R29 单跑 ~80 s；除 R29 全套 ~2 min）
+python -m pytest tests/ -v                # 473 tests（2026-12-01 实测全套 198 s）
 python experiments/r18_dual_constraint/r18_dual_constraint.py   # R18 主实验（仅标准库）
 python experiments/r19_bridge/r19_bridge.py                     # R19（仅标准库）
 python experiments/r21_constraint_specificity/r21_constraint_specificity.py  # R21（仅标准库）
@@ -135,8 +136,10 @@ python experiments/r2_failure_separation/r2_failure_separation.py  # R2 失效�
 - 需要 Python ≥ 3.10（依赖 `numpy>=2.0`）。
 - `tests/test_r3_case_upgrade.py` 含数据完整性校验（防回写漂移），耗时明显高于其余文件；
   只做快速自检可先跑 `python -m pytest tests/ -v -x --ignore=tests/test_r3_case_upgrade.py`。
-- 全套 **473 项**（v1.6.52 实测：除 R29 全套 458 passed ~2 min + R29 单跑 15 passed ~80 s；
-  历史口径：v1.6.14 为 301 项、v1.6.40 为 393 项）。原 141 项分发（v1.6.6）：
+- 全套 **473 项**（2026-12-01 本地实测：`python -m pytest tests/ -q` → **473 passed in 198.46 s**，
+  Python 3.13.12 / pytest 9.2.0 / numpy+matplotlib 依 requirements.txt；v1.6.52 登记口径为
+  除 R29 全套 458 passed ~2 min + R29 单跑 15 passed ~80 s；历史口径：v1.6.14 为 301 项、
+  v1.6.40 为 393 项）。原 141 项分发（v1.6.6）：
   le_kernel 19 / a10 16 / a9 13 / r3_case_upgrade 14 / r4 12 /
   t1d 12 / r3_sufficiency 11 / relay_chain 10 / tp 10 / a0_bootstrap 9 / d_form_audit 8 /
   r18_dual_constraint 7 / r19_bridge 7 / r21_constraint_specificity 7 /
@@ -144,8 +147,12 @@ python experiments/r2_failure_separation/r2_failure_separation.py  # R2 失效�
 - `experiments/r18_dual_constraint/` 下的脚本**只依赖标准库**，不需要 numpy；
   运行时把 json 写进当前工作目录，故请在该目录内执行（见 `report.md` §7）。
 - **CI 强制门（v1.6.14 · A10）**：`.github/workflows/xs-gates.yml` 把 `xs_trace_gate.py`（C1.7/C1.8）、
-  `xs_formal_checks.py`（C1/C2）、`pytest tests/` 串成三道合并门槛，任一 error 即阻断。
-  本地等价验证：`python src/xs_trace_gate.py && python src/xs_formal_checks.py && python -m pytest tests/ -q`，须全退出码 0。
+  `xs_formal_checks.py`（C1/C2）、`xs_boundary_map_check.py`（A10 残留）、`pytest tests/`
+  串成四道合并门槛，任一 error 即阻断。
+  本地等价验证：`python src/xs_trace_gate.py && python src/xs_formal_checks.py &&
+  python src/xs_boundary_map_check.py && python -m pytest tests/ -q`，须全退出码 0。
+  **2026-12-01 本地实测：四道门全部 exit 0**（pytest 473 passed / 198 s）。
+  注：GitHub Actions 侧的 HEAD 运行状态尚未回传（见 P1 待办），本地通过不等于 CI 已验证。
 
 ## 理论 → 代码对照
 
