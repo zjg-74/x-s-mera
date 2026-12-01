@@ -1,0 +1,80 @@
+{
+  "method": "D32: R18 generation (no truth to B) + scale-dependent B judge",
+  "seed": 20261103,
+  "n_trials": 800,
+  "tol_margin": 0.125,
+  "B_features_dropped": [
+    0,
+    5
+  ],
+  "iso_B_equals_A": true,
+  "skipped": {
+    "base_nottrue": 109,
+    "base_noc1": 149,
+    "base": 4,
+    "A_noc1": 148,
+    "A_notf2": 10,
+    "A": 2
+  },
+  "a_self_pass": {
+    "base": 538,
+    "A_f2": 640,
+    "note": "纳入样本的 A 自判 C1 全为真（筛选条件），F2 在自家通道 100% 隐藏"
+  },
+  "oracle_check": {
+    "base": {
+      "n": 300,
+      "alarm_rate": 0.097,
+      "margin_mean": 0.036
+    },
+    "A": {
+      "n": 300,
+      "alarm_rate": 0.96,
+      "margin_mean": 0.8699
+    },
+    "discriminates": true
+  },
+  "summary": {
+    "1.0": {
+      "overlap": 1.0,
+      "n_f2": 640,
+      "n_true": 538,
+      "f2_exposed": 1,
+      "f2_exposure_rate": 0.002,
+      "true_false_alarm": 5,
+      "false_alarm_rate": 0.009,
+      "net_advantage": -0.008,
+      "margin_f2_mean": 0.0006,
+      "margin_true_mean": 0.0035
+    },
+    "0.5": {
+      "overlap": 0.5,
+      "n_f2": 640,
+      "n_true": 538,
+      "f2_exposed": 3,
+      "f2_exposure_rate": 0.005,
+      "true_false_alarm": 7,
+      "false_alarm_rate": 0.013,
+      "net_advantage": -0.008,
+      "margin_f2_mean": -0.1751,
+      "margin_true_mean": -0.1431
+    },
+    "0.0": {
+      "overlap": 0.0,
+      "n_f2": 640,
+      "n_true": 538,
+      "f2_exposed": 5,
+      "f2_exposure_rate": 0.008,
+      "true_false_alarm": 9,
+      "false_alarm_rate": 0.017,
+      "net_advantage": -0.009,
+      "margin_f2_mean": -0.1751,
+      "margin_true_mean": -0.165
+    }
+  },
+  "hypotheses": {
+    "H1_exposure_above_false_alarm": false,
+    "H2_iso_no_gain": false,
+    "H3_incommensurable_degrades": true
+  }
+}

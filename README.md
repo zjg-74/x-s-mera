@@ -5,7 +5,7 @@ Manifold Projection and Asymmetric Potential Well: Cognitive Dynamics Framework
 > This repository contains the reference simulation code for the X‑S‑MERA theoretical framework.
 > Author: [zjg]
 >
-> Current version: **v1.6.55**（2026-11-03） · Tests: **473 passed**（2026-12-01 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
+> Current version: **v1.6.56**（2026-12-01） · Tests: **477 passed**（2026-12-01 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
 >
 > 测试数为**含 numpy 环境**（CI 的 `requirements.txt`）下的全套计数；本机若缺
 > numpy，11 个历史模块（LE 内核 / relay / R2–R4 / A0 / A9 / A10 / T1-d / ΔT）
@@ -33,7 +33,7 @@ external engineering defects. The LE (Life–Environment) prototype extends the 
 | LE 公理体系 Lean4 形式化工程 `formal/` | ✅ 已通过 Lean 4.35.0 内核类型检查（native `lake build` 全绿、无 sorry；见 formal/README.md） |
 | LICENSE | ✅ MIT（见 `LICENSE`）；release 待发布 |
 | CITATION | ✅ `CITATION.cff` 已补 |
-| **XS 框架理论文档集** `docs/xs-framework/`（v3.1 认知框架主线 + v3.0 统一版 + 8 月稿与审计 + v3.4 新增） | ✅ 已入库，**37 篇**（v1.6.6 主线 19 篇 + 8 月存档 6 篇 + v3.4 新增 12 篇；最新 `37-v3.4-dialogue-mechanism.md` 两系统对话机制，含 §8 数学-物理对话五档实例，v1.6.55；前篇 `36-v3.4-macro-theory.md` 宏论 v1.6.53、`35-v3.4-cognitive-dynamics-structure.md` 理论重构 v4.0 v1.6.42）；索引见该目录 `README.md` |
+| **XS 框架理论文档集** `docs/xs-framework/`（v3.1 认知框架主线 + v3.0 统一版 + 8 月稿与审计 + v3.4 新增） | ✅ 已入库，**37 篇**（v1.6.6 主线 19 篇 + 8 月存档 6 篇 + v3.4 新增 12 篇；最新 `37-v3.4-dialogue-mechanism.md` 两系统对话机制，含 §8 数学-物理对话五档实例，§7.2 D32 修正（v1.6.56）；前篇 `36-v3.4-macro-theory.md` 宏论 v1.6.53、`35-v3.4-cognitive-dynamics-structure.md` 理论重构 v4.0 v1.6.42）；索引见该目录 `README.md` |
 | **R18 双约束失效可分离性实验** `experiments/r18_dual_constraint/` | ✅ 已实现（v1.6.2），7 项测试；报告见该目录 `report.md` |
 | **R19 U/Psi 桥一致性检验** `experiments/r19_bridge/` | ✅ 已实现（v1.6.3），7 项测试 |
 | **R21 内约束强度 = O_adm 剪枝量** `experiments/r21_constraint_specificity/` | ✅ 已实现（v1.6.3），7 项测试 |
@@ -63,6 +63,7 @@ external engineering defects. The LE (Life–Environment) prototype extends the 
 | **R-044 η 取值原则锚定** `experiments/r44_eta_principle/` | ✅ 已实现（v1.6.32）。落带区间内 Bootstrap 压出**可靠子区间**（落带率≥90%：A[0.031,0.046]／B[0.032,0.071]／C[0.061,0.086]）；**取值原则 P1–P5 定稿**（`33-v3.4-eta-scaling-principle.md`）⟹ **B-B44 闭合**。诚实边界：可靠子区间为**原型内**结果，REL_TH=0.90 为约定水平；η 场景相关，**不存在全局单值**（须按场景显式声明） |
 | **R1 加载度σ↔边界重合度d同构对偶** `experiments/r1_loading_duality/` | ✅ 已实现（v1.6.43）。宏-槽-事实离散原型验证推论 R1：同一批事实 F 填充相关宏的核心槽 ⟹ 宏间 d=**1.000**、随机配对宏 d=**0.000**（均在 F 下计算），separation=**1.000** ⟹ **HOLDS**。诚实边界：离散原型非现实证据；d=1 是"完全填充"结构极限，随机对照证明非恒真 |
 | **R2 F1↔发散/F2↔伪收敛条件分离** `experiments/r2_failure_separation/` | ✅ 已实现（v1.6.43）。宏-槽-事实离散原型验证推论 R2：真收敛（C1∧C2）、F1 发散（¬C1→A_k=∅）、F2 伪收敛（C1∧¬C2→收敛到错对象）三态**可分离**，conditions_separated=true ⟹ **HOLDS**。诚实边界：离散原型非现实证据；C2 需预设 ground truth |
+| **D32 两系统互判对 F2 的暴露** `experiments/d32_dialogue_mutual_judge/` | ✅ 已实现（v1.6.56，**阴性结果**）。检验 37 号 §3.1"异系统互判防 F2"：A 自判下 F2 100% 隐藏；B 无真值、只换宏库/特征窗口重算同一 σ 时 F2 暴露率 0.002–0.008、误报 0.009–0.017、**净优势全为负**；oracle 给独立兑现信息时暴露率 **0.960**。⟹ 37 号命题修正为"**判据的独立信息源**"（异地≠独立），原【猜想】按 U1 保留为退化情形。4 项结构测试。诚实边界：合成宏库、判据建模选择，只测对话优势三来源之一 |
 ## Repository structure
 
 ```
@@ -93,8 +94,9 @@ x-s-mera/
 │   ├── r30_gauge_fixing/         # R30：A_D 规范固定恒等式（1 脚本 + 结果 json）
 │   ├── r33_clevel_closure/       # R33：C 级闭合实测（1 脚本 + 结果 json）
 │   ├── r34_vertex_band/          # R34：ρ=1 顶点容差带（1 脚本 + 结果 json）
-│   └── r42_dscale_eta/           # R-042：D-SCALE 对 η 参数敏感性扫描（1 脚本 + 结果 json + 运行留档）
-├── tests/                        # 473 项单元测试，全过（2026-12-01 实测 473 passed / 198 s）
+│   ├── r42_dscale_eta/           # R-042：D-SCALE 对 η 参数敏感性扫描（1 脚本 + 结果 json + 运行留档）
+│   └── d32_dialogue_mutual_judge/ # D32：两系统互判对 F2 的暴露（阴性结果，1 脚本 + json + report.md）
+├── tests/                        # 477 项单元测试，全过（2026-12-01 实测 477 passed / 200 s）
 ├── docs/
 │   ├── experiment_manual.md      # 实验手册（§5 LE 耦合实验、§6 中继链实验）
 │   └── xs-framework/             # XS 框架理论文档集（37 篇，含 v3.1 主线与 v3.4 新增）
@@ -120,7 +122,7 @@ python -m venv .venv
 # source .venv/bin/activate && pip install -r requirements.txt   # Linux/macOS
 
 python experiments/sim_le_coupling.py     # 出图 + 分段统计摘要
-python -m pytest tests/ -v                # 473 tests（2026-12-01 实测全套 198 s）
+python -m pytest tests/ -v                # 477 tests（2026-12-01 实测全套 200 s）
 python experiments/r18_dual_constraint/r18_dual_constraint.py   # R18 主实验（仅标准库）
 python experiments/r19_bridge/r19_bridge.py                     # R19（仅标准库）
 python experiments/r21_constraint_specificity/r21_constraint_specificity.py  # R21（仅标准库）
@@ -129,6 +131,7 @@ python experiments/r28_micro_reversal/r28_micro_reversal.py                    #
 python experiments/r29_peak_distance_calibration/r29_peak_distance_calibration.py  # R29（仅标准库）
 python experiments/r1_loading_duality/r1_loading_duality.py   # R1 加载度↔d 对偶（仅标准库）
 python experiments/r2_failure_separation/r2_failure_separation.py  # R2 失效分离（仅标准库）
+python experiments/d32_dialogue_mutual_judge/d32_mutual_judge.py 800  # D32 互判对照（阴性结果，仅标准库）
 ```
 
 复现须知：
@@ -136,8 +139,9 @@ python experiments/r2_failure_separation/r2_failure_separation.py  # R2 失效�
 - 需要 Python ≥ 3.10（依赖 `numpy>=2.0`）。
 - `tests/test_r3_case_upgrade.py` 含数据完整性校验（防回写漂移），耗时明显高于其余文件；
   只做快速自检可先跑 `python -m pytest tests/ -v -x --ignore=tests/test_r3_case_upgrade.py`。
-- 全套 **473 项**（2026-12-01 本地实测：`python -m pytest tests/ -q` → **473 passed in 198.46 s**，
-  Python 3.13.12 / pytest 9.2.0 / numpy+matplotlib 依 requirements.txt；v1.6.52 登记口径为
+- 全套 **477 项**（2026-12-01 本地实测：`python -m pytest tests/ -q` → **477 passed in 200.04 s**，
+  Python 3.13.12 / pytest 9.2.0 / numpy+matplotlib 依 requirements.txt；P0 时 473 项 / 198.46 s；
+  v1.6.52 登记口径为
   除 R29 全套 458 passed ~2 min + R29 单跑 15 passed ~80 s；历史口径：v1.6.14 为 301 项、
   v1.6.40 为 393 项）。原 141 项分发（v1.6.6）：
   le_kernel 19 / a10 16 / a9 13 / r3_case_upgrade 14 / r4 12 /
@@ -151,7 +155,7 @@ python experiments/r2_failure_separation/r2_failure_separation.py  # R2 失效�
   串成四道合并门槛，任一 error 即阻断。
   本地等价验证：`python src/xs_trace_gate.py && python src/xs_formal_checks.py &&
   python src/xs_boundary_map_check.py && python -m pytest tests/ -q`，须全退出码 0。
-  **2026-12-01 本地实测：四道门全部 exit 0**（pytest 473 passed / 198 s）。
+  **2026-12-01 本地实测：四道门全部 exit 0**（pytest 477 passed / 200 s）。
   注：GitHub Actions 侧的 HEAD 运行状态尚未回传（见 P1 待办），本地通过不等于 CI 已验证。
 
 ## 理论 → 代码对照
