@@ -1,0 +1,55 @@
+{
+  "method": "E1: R2 macro structure + three-condition emergence verdict",
+  "seed": 20261201,
+  "thresholds": {
+    "SIGMA_LOAD": 0.5,
+    "OSC_MIN_LEN": 2,
+    "XFER_SIGMA_MIN": 0.5
+  },
+  "summary": {
+    "arms": {
+      "routine": {
+        "C_pre": false,
+        "C_new": false,
+        "C_xfer": false,
+        "emergence": false,
+        "sigma_B": 0.0
+      },
+      "novel_only": {
+        "C_pre": true,
+        "C_new": true,
+        "C_xfer": false,
+        "emergence": false,
+        "sigma_B": 0.0
+      },
+      "emergence": {
+        "C_pre": true,
+        "C_new": true,
+        "C_xfer": true,
+        "emergence": true,
+        "sigma_B": 1.0
+      },
+      "composable_not_novel": {
+        "C_pre": true,
+        "C_new": false,
+        "C_xfer": true,
+        "emergence": false,
+        "sigma_B": 1.0
+      },
+      "no_oscillation": {
+        "C_pre": false,
+        "C_new": true,
+        "C_xfer": true,
+        "emergence": false,
+        "sigma_B": 1.0
+      }
+    },
+    "predicates": {
+      "C_pre_excludes_no_oscillation": true,
+      "C_new_excludes_routine": true,
+      "C_new_excludes_composable": true,
+      "C_xfer_excludes_novel_only": true,
+      "emergence_only_true_arm": true
+    }
+  }
+}

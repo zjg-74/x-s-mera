@@ -1053,6 +1053,54 @@
         "不能读作已确定的形式",
         "补篇九全部结论只在其非常数时偏离仿射"
       ]
+    },
+    {
+      "symbol": "M_new",
+      "name_zh": "新层级宏",
+      "layer": "L0",
+      "kind": "derived",
+      "unit": null,
+      "definition": "涌现判别中由系统产出、不在旧宏库且不可由旧库宏并/子集生成的宏；对应结构跃迁型的更高层级抽象起点（v1.6.57，E1）。",
+      "derives_from": [
+        "M",
+        "O"
+      ],
+      "defined_in": [
+        "34-v3.4-six-articles-v2.md",
+        "e1_emergence.py"
+      ],
+      "identifiability": null,
+      "allowed_readings": [
+        "新层级宏",
+        "结构跃迁产物"
+      ],
+      "forbidden_readings": [
+        "不能读作任何新出现的宏——须经 E1 三判据判定"
+      ]
+    },
+    {
+      "symbol": "E1",
+      "name_zh": "涌现判别程序",
+      "layer": "L2",
+      "kind": "procedure",
+      "unit": null,
+      "definition": "涌现（结构跃迁）的操作化判别程序：三条件合取（震荡驻留前置 C_pre + 新层级 C_new + 跨领域可迁移 C_xfer）。补齐 34 号第十一节与 35 号 §8 登记的【缺口】。新逻辑维度未单独操作化，仍属缺口。",
+      "derives_from": [
+        "M_new",
+        "M",
+        "U"
+      ],
+      "defined_in": [
+        "e1_emergence.py"
+      ],
+      "identifiability": null,
+      "allowed_readings": [
+        "涌现判别程序",
+        "E1 判别器"
+      ],
+      "forbidden_readings": [
+        "不能读作涌现发生率的经验估计——只判给定样本，不估概率"
+      ]
     }
   ],
   "legacy_conflicts": [
