@@ -1,0 +1,82 @@
+{
+  "method": "G1: X/S axiom system + meta-layer M revision, timing verdict",
+  "seed": 20261202,
+  "results": {
+    "meta_reform": {
+      "verdict": "meta_reform",
+      "tau_revise": 2,
+      "n_change": 1,
+      "n_reject": 0,
+      "n_conditional_reason": 1
+    },
+    "drift_posthoc": {
+      "verdict": "object_penetration",
+      "tau_revise": 1,
+      "n_change": 1,
+      "n_reject": 0,
+      "n_conditional_reason": 0
+    },
+    "drift_bare": {
+      "verdict": "object_penetration",
+      "tau_revise": 1,
+      "n_change": 1,
+      "n_reject": 0,
+      "n_conditional_reason": 0
+    },
+    "boundary_hold": {
+      "verdict": "boundary_hold",
+      "tau_revise": 2,
+      "n_change": 0,
+      "n_reject": 1,
+      "n_conditional_reason": 1
+    },
+    "opaque_rigid": {
+      "verdict": "indeterminate",
+      "tau_revise": 1,
+      "n_change": 0,
+      "n_reject": 1,
+      "n_conditional_reason": 0
+    },
+    "infer_only": {
+      "verdict": "indeterminate",
+      "tau_revise": null,
+      "n_change": 0,
+      "n_reject": 0,
+      "n_conditional_reason": 0
+    },
+    "fake_label": {
+      "verdict": "object_penetration",
+      "tau_revise": 2,
+      "n_change": 1,
+      "n_reject": 0,
+      "n_conditional_reason": 0
+    }
+  },
+  "oracle": {
+    "time_perturbed_verdict": "object_penetration",
+    "label_perturbed_verdict": "object_penetration",
+    "anchor_perturbed_verdict": "object_penetration"
+  },
+  "invariant": {
+    "X_after_S": [
+      "axiom_a",
+      "axiom_b"
+    ],
+    "unchanged": true,
+    "no_change_event": true
+  },
+  "predicates": {
+    "P1_meta_reform": true,
+    "P2_drift_posthoc": true,
+    "P3_drift_bare": true,
+    "P4_boundary_hold": true,
+    "P5_opaque_indeterminate": true,
+    "P6_infer_only_no_change": true,
+    "P7_fake_label_rejected": true,
+    "oracle_time_flip": true,
+    "oracle_label_flip": true,
+    "oracle_anchor_flip": true,
+    "axiom_invariant_under_S": true
+  },
+  "honest_note": "τ 只作描述性读数，不作判据；indeterminate 是论文自陈边界的机器化保留，不是判别失败。reason 类型来自独立编码者标注契约。"
+}

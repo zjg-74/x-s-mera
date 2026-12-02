@@ -1101,6 +1101,31 @@
       "forbidden_readings": [
         "不能读作涌现发生率的经验估计——只判给定样本，不估概率"
       ]
+    },
+    {
+      "symbol": "G1",
+      "name_zh": "公理修订时序判别程序",
+      "layer": "L1",
+      "kind": "procedure",
+      "unit": null,
+      "definition": "认知基核（事实公理 X）修订的时序判别程序：元层 M 的条件性理由先于或与变更同时 → meta_reform；事后合理化、无理由或理由在后 → object_penetration（公理层被外部穿透）；拒斥无条件性理由 → indeterminate（伪核刚性与默会型基核不可分）。条件性理由须锚定到 challenge 中出现过的前提标识（多源核查）。对应《认知基核论文定稿》§9（三）可证伪性设计（v1.6.58）。",
+      "derives_from": [
+        "X",
+        "S",
+        "M"
+      ],
+      "defined_in": [
+        "g1_axiom_revision.py"
+      ],
+      "identifiability": null,
+      "allowed_readings": [
+        "公理修订时序判别",
+        "G1 判别器"
+      ],
+      "forbidden_readings": [
+        "不能读作理由内容的真假判定——只判事件时序与锚点",
+        "不能读作构念效度已验证——编码者标注一致性仍待实证"
+      ]
     }
   ],
   "legacy_conflicts": [

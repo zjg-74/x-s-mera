@@ -5,7 +5,7 @@ Manifold Projection and Asymmetric Potential Well: Cognitive Dynamics Framework
 > This repository contains the reference simulation code for the X‑S‑MERA theoretical framework.
 > Author: [zjg]
 >
-> Current version: **v1.6.57**（2026-12-01） · Tests: **482 passed**（2026-12-01 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
+> Current version: **v1.6.58**（2026-12-02） · Tests: **487 passed**（2026-12-02 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
 >
 > 测试数为**含 numpy 环境**（CI 的 `requirements.txt`）下的全套计数；本机若缺
 > numpy，11 个历史模块（LE 内核 / relay / R2–R4 / A0 / A9 / A10 / T1-d / ΔT）
@@ -63,6 +63,7 @@ external engineering defects. The LE (Life–Environment) prototype extends the 
 | **R-044 η 取值原则锚定** `experiments/r44_eta_principle/` | ✅ 已实现（v1.6.32）。落带区间内 Bootstrap 压出**可靠子区间**（落带率≥90%：A[0.031,0.046]／B[0.032,0.071]／C[0.061,0.086]）；**取值原则 P1–P5 定稿**（`33-v3.4-eta-scaling-principle.md`）⟹ **B-B44 闭合**。诚实边界：可靠子区间为**原型内**结果，REL_TH=0.90 为约定水平；η 场景相关，**不存在全局单值**（须按场景显式声明） |
 | **R1 加载度σ↔边界重合度d同构对偶** `experiments/r1_loading_duality/` | ✅ 已实现（v1.6.43）。宏-槽-事实离散原型验证推论 R1：同一批事实 F 填充相关宏的核心槽 ⟹ 宏间 d=**1.000**、随机配对宏 d=**0.000**（均在 F 下计算），separation=**1.000** ⟹ **HOLDS**。诚实边界：离散原型非现实证据；d=1 是"完全填充"结构极限，随机对照证明非恒真 |
 | **R2 F1↔发散/F2↔伪收敛条件分离** `experiments/r2_failure_separation/` | ✅ 已实现（v1.6.43）。宏-槽-事实离散原型验证推论 R2：真收敛（C1∧C2）、F1 发散（¬C1→A_k=∅）、F2 伪收敛（C1∧¬C2→收敛到错对象）三态**可分离**，conditions_separated=true ⟹ **HOLDS**。诚实边界：离散原型非现实证据；C2 需预设 ground truth |
+| **G1 公理修订时序判别器** `experiments/g1_axiom_revision/` | ✅ 已实现（v1.6.58）。依据《认知基核论文定稿》§9（三）可证伪性设计：对象层 X/S 公理 + 元层 M 修订（基核具备公理性质，差别在修订时间常数）。判别器只读事件时序与锚点，不读内容真伪——条件性理由先于/伴随变更 → `meta_reform`；事后合理化/无理由 → `object_penetration`；拒斥无条件性理由 → `indeterminate`（伪核刚性 vs 默会基核不可分，诚实边界）。多源核查锚点防"贴标签"伪装；S 在 X 上推演不改 X（对象层不变量）。七臂 + 三重 oracle 扰动 + 不变量 = 11 断言全真，5 项结构测试。记号 `G1` 入 registry。诚实边界：合成事件流、编码者一致性未验证、构念效度待实证、不接高利害结算 |
 | **E1 涌现（结构跃迁）判别程序** `experiments/e1_emergence_discriminator/` | ✅ 已实现（v1.6.57，**部分闭合**）。把 34/35 号登记的涌现判别【缺口】中"新层级 + 可迁移"两维度操作化：`emergence_verdict` 三条件合取（震荡驻留前置 + 新层级不可由旧库并/子集生成 + 同构映射到异领域仍可加载）。五臂对照（routine/novel_only/emergence/composable_not_novel/no_oscillation）每臂被恰好一个条件挡住，5 项结构测试。记号 `M_new`/`E1` 已入 registry。诚实边界：手工构造五臂是判据执行测试非判别力检验；"新逻辑"维度未操作化；C_pre 是 Ψ≈0 近似；判样本不估发生率 |
 | **D32 两系统互判对 F2 的暴露** `experiments/d32_dialogue_mutual_judge/` | ✅ 已实现（v1.6.56，**阴性结果**）。检验 37 号 §3.1"异系统互判防 F2"：A 自判下 F2 100% 隐藏；B 无真值、只换宏库/特征窗口重算同一 σ 时 F2 暴露率 0.002–0.008、误报 0.009–0.017、**净优势全为负**；oracle 给独立兑现信息时暴露率 **0.960**。⟹ 37 号命题修正为"**判据的独立信息源**"（异地≠独立），原【猜想】按 U1 保留为退化情形。4 项结构测试。诚实边界：合成宏库、判据建模选择，只测对话优势三来源之一 |
 ## Repository structure
@@ -97,8 +98,9 @@ x-s-mera/
 │   ├── r34_vertex_band/          # R34：ρ=1 顶点容差带（1 脚本 + 结果 json）
 │   ├── r42_dscale_eta/           # R-042：D-SCALE 对 η 参数敏感性扫描（1 脚本 + 结果 json + 运行留档）
 │   ├── d32_dialogue_mutual_judge/ # D32：两系统互判对 F2 的暴露（阴性结果，1 脚本 + json + report.md）
-│   └── e1_emergence_discriminator/ # E1：涌现判别程序（部分闭合缺口，1 脚本 + json + report.md）
-├── tests/                        # 482 项单元测试，全过（2026-12-01 实测 482 passed / 196 s）
+│   ├── e1_emergence_discriminator/ # E1：涌现判别程序（部分闭合缺口，1 脚本 + json + report.md）
+│   └── g1_axiom_revision/        # G1：公理修订时序判别（认知基核，1 脚本 + json + report.md）
+├── tests/                        # 487 项单元测试，全过（2026-12-02 实测 487 passed / 92 s）
 ├── docs/
 │   ├── experiment_manual.md      # 实验手册（§5 LE 耦合实验、§6 中继链实验）
 │   └── xs-framework/             # XS 框架理论文档集（37 篇，含 v3.1 主线与 v3.4 新增）
@@ -124,7 +126,7 @@ python -m venv .venv
 # source .venv/bin/activate && pip install -r requirements.txt   # Linux/macOS
 
 python experiments/sim_le_coupling.py     # 出图 + 分段统计摘要
-python -m pytest tests/ -v                # 482 tests（2026-12-01 实测全套 196 s）
+python -m pytest tests/ -v                # 487 tests（2026-12-02 实测全套 92 s）
 python experiments/r18_dual_constraint/r18_dual_constraint.py   # R18 主实验（仅标准库）
 python experiments/r19_bridge/r19_bridge.py                     # R19（仅标准库）
 python experiments/r21_constraint_specificity/r21_constraint_specificity.py  # R21（仅标准库）
@@ -135,6 +137,7 @@ python experiments/r1_loading_duality/r1_loading_duality.py   # R1 加载度↔d
 python experiments/r2_failure_separation/r2_failure_separation.py  # R2 失效分离（仅标准库）
 python experiments/d32_dialogue_mutual_judge/d32_mutual_judge.py 800  # D32 互判对照（阴性结果，仅标准库）
 python experiments/e1_emergence_discriminator/e1_emergence.py  # E1 涌现判别（部分闭合缺口，仅标准库）
+python experiments/g1_axiom_revision/g1_axiom_revision.py  # G1 公理修订时序判别（认知基核，仅标准库）
 ```
 
 复现须知：
@@ -142,9 +145,9 @@ python experiments/e1_emergence_discriminator/e1_emergence.py  # E1 涌现判别
 - 需要 Python ≥ 3.10（依赖 `numpy>=2.0`）。
 - `tests/test_r3_case_upgrade.py` 含数据完整性校验（防回写漂移），耗时明显高于其余文件；
   只做快速自检可先跑 `python -m pytest tests/ -v -x --ignore=tests/test_r3_case_upgrade.py`。
-- 全套 **482 项**（2026-12-01 本地实测：`python -m pytest tests/ -q` → **482 passed in 196.47 s**，
-  Python 3.13.12 / pytest 9.2.0 / numpy+matplotlib 依 requirements.txt；v1.6.56 为 477 项 / 200.04 s、
-  P0 时 473 项 / 198.46 s；
+- 全套 **487 项**（2026-12-02 本地实测：`python -m pytest tests/ -q` → **487 passed in 91.67 s**，
+  Python 3.13.12 / pytest 9.2.0 / numpy+matplotlib 依 requirements.txt；v1.6.57 为 482 项 / 196.47 s、
+  v1.6.56 为 477 项 / 200.04 s、P0 时 473 项 / 198.46 s；
   v1.6.52 登记口径为
   除 R29 全套 458 passed ~2 min + R29 单跑 15 passed ~80 s；历史口径：v1.6.14 为 301 项、
   v1.6.40 为 393 项）。原 141 项分发（v1.6.6）：
@@ -159,7 +162,7 @@ python experiments/e1_emergence_discriminator/e1_emergence.py  # E1 涌现判别
   串成四道合并门槛，任一 error 即阻断。
   本地等价验证：`python src/xs_trace_gate.py && python src/xs_formal_checks.py &&
   python src/xs_boundary_map_check.py && python -m pytest tests/ -q`，须全退出码 0。
-  **2026-12-01 本地实测：四道门全部 exit 0**（pytest 482 passed / 196 s）。
+  **2026-12-02 本地实测：四道门全部 exit 0**（pytest 487 passed / 92 s）。
   注：GitHub Actions 侧的 HEAD 运行状态尚未回传（见 P1 待办），本地通过不等于 CI 已验证。
 
 ## 理论 → 代码对照
