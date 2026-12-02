@@ -163,7 +163,10 @@ python experiments/g1_axiom_revision/g1_axiom_revision.py  # G1 公理修订时�
   本地等价验证：`python src/xs_trace_gate.py && python src/xs_formal_checks.py &&
   python src/xs_boundary_map_check.py && python -m pytest tests/ -q`，须全退出码 0。
   **2026-12-02 本地实测：四道门全部 exit 0**（pytest 487 passed / 92 s）。
-  注：GitHub Actions 侧的 HEAD 运行状态尚未回传（见 P1 待办），本地通过不等于 CI 已验证。
+  **GitHub Actions 云端复核已通过**：run `46855992307`（push 事件，HEAD `aabd81b`）
+  job `gates` 全部 8 步 `success`——含三道校验器与 pytest。注：该次经 API 一次性更新
+  refs/main，GitHub 只对最终 HEAD 触发一次 workflow，中间提交无独立绿标；checkout 的是
+  最终 tree，故覆盖全部改动。
 
 ## 理论 → 代码对照
 
