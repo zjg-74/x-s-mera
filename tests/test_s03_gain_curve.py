@@ -9,7 +9,7 @@
   * Q2 单峰函数：gain_max(base) 先升后降，峰为内点。
   * Q3 有最值：峰不在端点；base→1 时增益归零。
   * Q4 跨 n（4..8）结构结论稳定。
-  * Q5 峰位随 n 漂移——不锁"峰在 1/3"这个 n=6 特定读数。
+  * Q5 离散峰位随 n 变——v1.6.63 更正：这是离散采样效应，连续极大恒在 1/3（S04）。
 
 不锁：峰的具体 base/gain 数值、曲线逐点读数。
 
@@ -47,7 +47,7 @@ def test_unimodal_shape():
 
 
 def test_peak_position_drifts_across_n():
-    """峰位不固定在单一值——防 n=6 的 1/3 被当普遍结论。"""
+    """离散峰位随 n 变——是采样效应，非连续模型性质（S04 已解析证明峰恒在 1/3）。"""
     res = S.run()
     bases = {r["peak_base"] for r in res["robustness_across_n"]}
     assert len(bases) > 1, bases

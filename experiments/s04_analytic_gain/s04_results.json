@@ -1,0 +1,85 @@
+{
+  "method": "S04: analytic closed form for scaffold gain curve",
+  "formula": "gain_max(b) = (1-b)(1+b)^2/4",
+  "peak": {
+    "base": 0.3333333333333333,
+    "gain": 0.2962962962962963,
+    "gain_str": "8/27"
+  },
+  "fits": [
+    {
+      "n": 4,
+      "max_abs_err": 0.0,
+      "fits": true
+    },
+    {
+      "n": 5,
+      "max_abs_err": 8.326672684688674e-17,
+      "fits": true
+    },
+    {
+      "n": 6,
+      "max_abs_err": 5.551115123125783e-17,
+      "fits": true
+    },
+    {
+      "n": 7,
+      "max_abs_err": 0.0,
+      "fits": true
+    },
+    {
+      "n": 8,
+      "max_abs_err": 0.0,
+      "fits": true
+    }
+  ],
+  "peak_check": {
+    "d_at_peak": 0.0,
+    "dd_at_peak": -1.0,
+    "g_at_peak": 0.296296296,
+    "g_left": 0.296246546,
+    "g_right": 0.296246046
+  },
+  "discrete_grid": [
+    {
+      "n": 4,
+      "discrete_peak_base": 0.333333,
+      "nearest_to_third": 0.333333,
+      "coincide": true
+    },
+    {
+      "n": 5,
+      "discrete_peak_base": 0.25,
+      "nearest_to_third": 0.25,
+      "coincide": true
+    },
+    {
+      "n": 6,
+      "discrete_peak_base": 0.333333,
+      "nearest_to_third": 0.333333,
+      "coincide": true
+    },
+    {
+      "n": 7,
+      "discrete_peak_base": 0.272727,
+      "nearest_to_third": 0.272727,
+      "coincide": true
+    },
+    {
+      "n": 8,
+      "discrete_peak_base": 0.333333,
+      "nearest_to_third": 0.333333,
+      "coincide": true
+    }
+  ],
+  "predicates": {
+    "P1_analytic_fits_all_n": true,
+    "P2_derivative_zero_at_third": true,
+    "P3_second_derivative_negative": true,
+    "P4_peak_value_8_over_27": true,
+    "P5_neighbors_lower": true,
+    "P6_discrete_peak_is_nearest_grid": true
+  },
+  "correction_to_S03": "S03 的'峰位随 n 漂移'是离散采样假象；连续极大恒在 base=1/3，离散只取最近格点。本实验更正之。",
+  "honest_note": "解析式依赖 Jaccard/乘积/等大/最优支架=A∪B 四个建模选择；8/27 是模型内上界非经验常数；不等大集合不外推。"
+}
