@@ -1,0 +1,146 @@
+{
+  "method": "S05: b reachability and formula consistency over lattice",
+  "b_definition": "b = Jaccard(A,B) = k/(2n−k), k=0..n, |A|=|B|=n",
+  "reachable_sets": {
+    "2": {
+      "count": 3,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": true,
+      "min_positive": "1/3",
+      "max_below_one": "1/3"
+    },
+    "3": {
+      "count": 4,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": false,
+      "min_positive": "1/5",
+      "max_below_one": "1/2"
+    },
+    "4": {
+      "count": 5,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": true,
+      "min_positive": "1/7",
+      "max_below_one": "3/5"
+    },
+    "5": {
+      "count": 6,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": false,
+      "min_positive": "1/9",
+      "max_below_one": "2/3"
+    },
+    "6": {
+      "count": 7,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": true,
+      "min_positive": "1/11",
+      "max_below_one": "5/7"
+    },
+    "7": {
+      "count": 8,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": false,
+      "min_positive": "1/13",
+      "max_below_one": "3/4"
+    },
+    "8": {
+      "count": 9,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": true,
+      "min_positive": "1/15",
+      "max_below_one": "7/9"
+    },
+    "10": {
+      "count": 11,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": true,
+      "min_positive": "1/19",
+      "max_below_one": "9/11"
+    },
+    "20": {
+      "count": 21,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": true,
+      "min_positive": "1/39",
+      "max_below_one": "19/21"
+    },
+    "50": {
+      "count": 51,
+      "has_zero": true,
+      "has_one": true,
+      "has_one_third": true,
+      "min_positive": "1/99",
+      "max_below_one": "49/51"
+    }
+  },
+  "formula_check": {
+    "n_range": "1..50",
+    "points_checked": 1325,
+    "max_abs_err": 2.220446049250313e-16
+  },
+  "nonlattice_reachable_within_n50": {
+    "0.1": true,
+    "0.7": true,
+    "0.42": false,
+    "0.333333": true
+  },
+  "rational_construction": {
+    "1/3": {
+      "n": 4,
+      "k": 2,
+      "verified": true
+    },
+    "1/9": {
+      "n": 10,
+      "k": 2,
+      "verified": true
+    },
+    "7/9": {
+      "n": 16,
+      "k": 14,
+      "verified": true
+    },
+    "21/50": {
+      "n": 71,
+      "k": 42,
+      "verified": true
+    },
+    "157/500": {
+      "n": 657,
+      "k": 314,
+      "verified": true
+    }
+  },
+  "peak_reachability": {
+    "2": "reachable (k=n/2)",
+    "3": "nearest=1/5≈0.2000",
+    "4": "reachable (k=n/2)",
+    "5": "nearest=1/4≈0.2500",
+    "6": "reachable (k=n/2)",
+    "7": "nearest=3/11≈0.2727",
+    "8": "reachable (k=n/2)",
+    "10": "reachable (k=n/2)",
+    "20": "reachable (k=n/2)",
+    "50": "reachable (k=n/2)"
+  },
+  "predicates": {
+    "P1_endpoints_always_reachable": true,
+    "P2_one_third_iff_even_n": true,
+    "P3_formula_matches_all_lattice": true,
+    "P4_rational_b_may_be_reachable": true,
+    "P4b_irrational_b_never_reachable": true,
+    "P4c_every_rational_reachable": true,
+    "P5_peak_reachable_when_even": true
+  },
+  "honest_note": "b 在单个 n 内是离散格点，但跨 n 的并集是有理数格点，在 [0,1] 稠密——连续 b 是闭包意义下的极限，非纯外推。但无理数 b 在整数 n 下永不可达，须如实登记。大 n 的 bridge_max=[n/(2n−k)]² 沿用 S03 小 n 穷举验证过的最优支架=A∪B 结构，属代数推广非大 n 穷举。"
+}
