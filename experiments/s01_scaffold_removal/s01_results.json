@@ -1,0 +1,55 @@
+{
+  "method": "S01: scaffold removal retention (G1 event stream extended)",
+  "seed": 20261208,
+  "results": {
+    "endogenous": {
+      "verdict": "endogenous",
+      "anchored": true,
+      "hold_after_removal": true,
+      "n_scaffold_on": 1,
+      "n_own_anchor": 1
+    },
+    "borrowed": {
+      "verdict": "borrowed",
+      "anchored": false,
+      "hold_after_removal": false,
+      "n_scaffold_on": 1,
+      "n_own_anchor": 0
+    },
+    "suspended": {
+      "verdict": "suspended",
+      "anchored": false,
+      "hold_after_removal": true,
+      "n_scaffold_on": 1,
+      "n_own_anchor": 0
+    },
+    "no_scaffold": {
+      "verdict": "no_scaffold",
+      "anchored": false,
+      "hold_after_removal": false,
+      "n_scaffold_on": 0,
+      "n_own_anchor": 0
+    },
+    "fake_anchor": {
+      "verdict": "suspended",
+      "anchored": false,
+      "hold_after_removal": true,
+      "n_scaffold_on": 1,
+      "n_own_anchor": 0
+    }
+  },
+  "oracle": {
+    "anchor_broken": "suspended",
+    "hold_broken": "borrowed"
+  },
+  "predicates": {
+    "P1_endogenous": true,
+    "P2_borrowed": true,
+    "P3_suspended": true,
+    "P4_no_scaffold": true,
+    "P5_fake_anchor_rejected": true,
+    "oracle_anchor_flip": true,
+    "oracle_hold_flip": true
+  },
+  "honest_note": "合成事件流；判断保持/改变来自观测读数；悬浮刚性仅测刚性暂在截面；撤除保持率是构念间接指标，效度待实证。"
+}

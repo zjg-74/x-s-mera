@@ -1,0 +1,86 @@
+{
+  "method": "S02: role inference + structure-determined transfer efficiency",
+  "seed": 20261208,
+  "roles": {
+    "active": "A",
+    "passive": "B"
+  },
+  "structures": {
+    "A": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "B": [
+      "b",
+      "c",
+      "d",
+      "e"
+    ],
+    "S_match": [
+      "b",
+      "c",
+      "d"
+    ],
+    "S_mismatch": [
+      "a",
+      "x",
+      "y",
+      "z"
+    ],
+    "Z": [
+      "x",
+      "y",
+      "z"
+    ]
+  },
+  "efficiencies": {
+    "base": {
+      "eta": 0.6,
+      "eta_base": 0.6,
+      "bridge": 0.0,
+      "scaffold_on": false
+    },
+    "with_matched_scaffold": {
+      "eta": 0.825,
+      "eta_base": 0.6,
+      "bridge": 0.5625,
+      "scaffold_on": true
+    },
+    "with_mismatched_scaffold": {
+      "eta": 0.6,
+      "eta_base": 0.6,
+      "bridge": 0.0,
+      "scaffold_on": true
+    },
+    "after_removal": {
+      "eta": 0.6,
+      "eta_base": 0.6,
+      "bridge": 0.0,
+      "scaffold_on": false
+    },
+    "incommensurable": {
+      "eta": 0.0,
+      "eta_base": 0.0,
+      "bridge": 0.0,
+      "scaffold_on": false
+    },
+    "role_swapped": {
+      "eta": 0.6,
+      "eta_base": 0.6,
+      "bridge": 0.0,
+      "scaffold_on": false
+    }
+  },
+  "predicates": {
+    "P1_base_is_jaccard": true,
+    "P2_matched_raises_eta": true,
+    "P3_mismatched_no_raise": true,
+    "P4_removal_returns_to_base": true,
+    "P5_incommensurable_near_zero": true,
+    "P6_roles_inferred": true,
+    "P7_jaccard_symmetric_under_swap": true
+  },
+  "honest_note": "Jaccard/bridge 是建模选择非经验标定；交换主次时 Jaccard 对称，效率不变——主次关系在本模型中决定能量方向而非效率数值，故 P7 登记为零结果。"
+}

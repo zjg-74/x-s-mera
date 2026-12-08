@@ -1126,6 +1126,31 @@
         "不能读作理由内容的真假判定——只判事件时序与锚点",
         "不能读作构念效度已验证——编码者标注一致性仍待实证"
       ]
+    },
+    {
+      "symbol": "scaffold",
+      "name_zh": "支架",
+      "layer": "L0",
+      "kind": "derived",
+      "unit": null,
+      "definition": "由主体外部提供者给出、定向支撑其认知与实践活动的中介结构（v1.6.59，认知基核论文 §3（二））。属象侧对象，不是 LE 内核的 C2 接口算子，也不是通量算子；它提高接收端组织能量的能力，但撤除后是否保持连贯决定其去向：内生基核／支架核态／无核滑动。支架是接口的辅助，不直接生成基核。",
+      "derives_from": [
+        "X"
+      ],
+      "defined_in": [
+        "s01_scaffold_removal.py",
+        "s02_transfer_efficiency.py"
+      ],
+      "identifiability": null,
+      "allowed_readings": [
+        "支架",
+        "接口辅助结构",
+        "可撤除的中介结构"
+      ],
+      "forbidden_readings": [
+        "不能读作 LE 内核 C2（接口算子 S-兼容）——不同层的概念",
+        "不能读作基核的生成源——支架只辅助接口，不生成基核"
+      ]
     }
   ],
   "legacy_conflicts": [
