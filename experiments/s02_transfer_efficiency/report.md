@@ -66,5 +66,5 @@ eta_with = eta_base + (1 - eta_base) × bridge × strength
 
 - 实验：`experiments/s02_transfer_efficiency/s02_transfer_efficiency.py`
 - 结果：`experiments/s02_transfer_efficiency/s02_results.json`
-- 测试：`tests/test_s02_transfer_efficiency.py`（4 项结构测试）
+- 测试：`tests/test_s02_transfer_efficiency.py`（6 项结构测试）
 - 复现：`python experiments/s02_transfer_efficiency/s02_transfer_efficiency.py`

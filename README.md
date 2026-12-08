@@ -5,7 +5,7 @@ Manifold Projection and Asymmetric Potential Well: Cognitive Dynamics Framework
 > This repository contains the reference simulation code for the X‑S‑MERA theoretical framework.
 > Author: [zjg]
 >
-> Current version: **v1.6.66**（2026-12-08） · Tests: **514 passed**（2026-12-08 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
+> Current version: **v1.6.67**（2026-12-08） · Tests: **514 passed**（2026-12-08 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
 >
 > 测试数为**含 numpy 环境**（CI 的 `requirements.txt`）下的全套计数；本机若缺
 > numpy，11 个历史模块（LE 内核 / relay / R2–R4 / A0 / A9 / A10 / T1-d / ΔT）
@@ -110,7 +110,8 @@ x-s-mera/
 │   ├── s03_gain_curve/           # S03：支架增益曲线倒 U（1 脚本 + json + report.md）
 │   ├── s04_analytic_gain/        # S04：增益解析式与精确极值（1 脚本 + json + report.md）
 │   ├── s05_b_range/              # S05：b 取值全域验证（1 脚本 + json + report.md）
-│   └── s06_jaccard_composition/  # S06：Jaccard 串联复合律（1 脚本 + json + report.md）
+│   ├── s06_jaccard_composition/  # S06：Jaccard 串联复合律（1 脚本 + json + report.md）
+│   └── scaffold_chain_summary.md # 支架链 S01–S06 结论小结（收束文档，不新增判定）
 ├── tests/                        # 514 项单元测试，全过（2026-12-08 实测 514 passed / 100 s）
 ├── docs/
 │   ├── experiment_manual.md      # 实验手册（§5 LE 耦合实验、§6 中继链实验）
