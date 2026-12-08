@@ -1,0 +1,28 @@
+{
+  "method": "S06: set-theoretic check of Jaccard relay composition",
+  "universe_size": 8,
+  "buckets_total": 282,
+  "nonunique_buckets": 230,
+  "nonunique_fraction": 0.8156,
+  "harmonic_bound_check": {
+    "violates_lower": 125,
+    "violates_upper": 282,
+    "ties_at_lower": 4
+  },
+  "product_lower_violations": 137,
+  "concrete_p_q_0.5": {
+    "count": 1012,
+    "min": 0.0,
+    "max": 1.0
+  },
+  "harmonic_at_0.5": 0.25,
+  "predicates": {
+    "P1_jaccard_not_unique": true,
+    "P2_nonunique_dominant": true,
+    "P3_harmonic_not_lower_bound": true,
+    "P4_harmonic_not_upper_bound": true,
+    "P5_product_not_lower_bound": true,
+    "P6_concrete_counterexample": true
+  },
+  "honest_note": "Jaccard 串联非唯一 ⟹ 无闭式；调和/乘积均非上下界。可达区间依赖有限全域 |U| 与固定 A，非无限域普适闭式；枚举是计算证据非解析证明。不改 relay_chain.py——其调和律来自电导串联物理，与离散 Jaccard 不同辖域。"
+}

@@ -5,7 +5,7 @@ Manifold Projection and Asymmetric Potential Well: Cognitive Dynamics Framework
 > This repository contains the reference simulation code for the X‑S‑MERA theoretical framework.
 > Author: [zjg]
 >
-> Current version: **v1.6.65**（2026-12-08） · Tests: **510 passed**（2026-12-08 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
+> Current version: **v1.6.66**（2026-12-08） · Tests: **514 passed**（2026-12-08 本地实测，Python 3.13 + pytest 9.2.0） · License: **MIT**
 >
 > 测试数为**含 numpy 环境**（CI 的 `requirements.txt`）下的全套计数；本机若缺
 > numpy，11 个历史模块（LE 内核 / relay / R2–R4 / A0 / A9 / A10 / T1-d / ΔT）
@@ -67,6 +67,7 @@ external engineering defects. The LE (Life–Environment) prototype extends the 
 | **S03 支架增益曲线（倒 U）** `experiments/s03_gain_curve/` | ✅ 已实现（v1.6.62，用户猜想获模型内支持）。扫 base 0→1、每点穷举最优支架：低端受限（base=0 增益上限 0.25，被"支架须同时接两端"几何卡死）；gain_max(base) 单峰、内点极大；峰在 base≈0.25–0.33、峰值≈0.29，base→1 归零。机制 `gain=(1−base)×bridge` 两头受压。**跨 n=4..8 稳健性**：结构结论稳定；v1.6.63 更正——离散峰位变化是采样效应，连续极大恒在 base=1/3（见 S04）。与 37 号"优势峰值在中间"形状同构但辖域不同，只作旁证不构成验证。4 项结构测试。边界：模型内数学性质、穷举上界非真实可达、等大集合不外推 |
 | **S04 增益解析式** `experiments/s04_analytic_gain/` | ✅ 已实现（v1.6.65，集合论推导）。闭式解 `gain_max(b)=(1−b)(1+b)²/4`（由最优支架 S=A∪B + Jaccard 代数导出，与 n 无关）；精确极值 base=1/3、峰值 **8/27**，g'(1/3)=0、g''(1/3)<0；与 S03 穷举 n=4..8 逐点吻合（误差 5.6e-17）。**更正 S03 误读**：原文"峰位漂移（奇偶效应）"是离散采样假象，连续极大恒在 1/3，离散只取最近格点。v1.6.65 改用**交集/并集基数推导**（c=|A∩B|、u=|A∪B|）：容斥 u=2n−c → b=c/u → 支架=A∪B 得 bridge=(n/u)² → n/u=(1+b)/2（n 消掉是容斥恒等式必然）→ 同式；495 个 (n,c) 点验证恒等式。**不适用**工程另两套交集（a9 Σmin、内核高斯核），它们无离散基数结构。5 项结构测试。边界：8/27 非经验常数 |
 | **S05 b 取值全域验证** `experiments/s05_b_range/` | ✅ 已实现（v1.6.64）。b=k/(2n−k)：端点 0/1 恒可达；b=1/3 当且仅当 n 偶数。扫 n=1..50 共 **1325 格点**，解析式逐点吻合（误差 2.22e-16）。有理数 b 总有整数 (n,k) 构造可达（给出 g=gcd(p,p+q) 构造）；无理数 b 永不可达——连续 b 是跨 n 有理格点的闭包（稠密），非纯外推。峰值 b*=1/3 可达非空洞极值。4 项结构测试。边界：大 n 最优支架=A∪B 是小 n 穷举的结构外推 |
+| **S06 Jaccard 串联复合律** `experiments/s06_jaccard_composition/` | ✅ 已实现（v1.6.66，否证结果）。把 S04/S05 集合论方法用到 relay_chain 复合律：若 d 换集合 Jaccard，串联**不唯一**（282 桶中 230 多值，81.6%；p=q=0.5 时端到端可达 [0,1] 全区间）⟹ 无闭式；调和律 `1/(1/p+1/q)` **既非下界也非上界**（125/282 低于、282/282 高于），乘积律亦非下界。曾猜调和是下界（4 组假象）已自纠。**辖域**：工程调和律来自电导串联物理+高斯核，与离散 Jaccard 不同，防止错误外推；不改 relay_chain.py。4 项结构测试。边界：可达区间依赖有限域非无限域闭式，枚举非解析证明 |
 | **G1 公理修订时序判别器** `experiments/g1_axiom_revision/` | ✅ 已实现（v1.6.58）。依据《认知基核论文定稿》§9（三）可证伪性设计：对象层 X/S 公理 + 元层 M 修订（基核具备公理性质，差别在修订时间常数）。判别器只读事件时序与锚点，不读内容真伪——条件性理由先于/伴随变更 → `meta_reform`；事后合理化/无理由 → `object_penetration`；拒斥无条件性理由 → `indeterminate`（伪核刚性 vs 默会基核不可分，诚实边界）。多源核查锚点防"贴标签"伪装；S 在 X 上推演不改 X（对象层不变量）。七臂 + 三重 oracle 扰动 + 不变量 = 11 断言全真，5 项结构测试。记号 `G1` 入 registry。诚实边界：合成事件流、编码者一致性未验证、构念效度待实证、不接高利害结算 |
 | **E1 涌现（结构跃迁）判别程序** `experiments/e1_emergence_discriminator/` | ✅ 已实现（v1.6.57，**部分闭合**）。把 34/35 号登记的涌现判别【缺口】中"新层级 + 可迁移"两维度操作化：`emergence_verdict` 三条件合取（震荡驻留前置 + 新层级不可由旧库并/子集生成 + 同构映射到异领域仍可加载）。五臂对照（routine/novel_only/emergence/composable_not_novel/no_oscillation）每臂被恰好一个条件挡住，5 项结构测试。记号 `M_new`/`E1` 已入 registry。诚实边界：手工构造五臂是判据执行测试非判别力检验；"新逻辑"维度未操作化；C_pre 是 Ψ≈0 近似；判样本不估发生率 |
 | **D32 两系统互判对 F2 的暴露** `experiments/d32_dialogue_mutual_judge/` | ✅ 已实现（v1.6.56，**阴性结果**）。检验 37 号 §3.1"异系统互判防 F2"：A 自判下 F2 100% 隐藏；B 无真值、只换宏库/特征窗口重算同一 σ 时 F2 暴露率 0.002–0.008、误报 0.009–0.017、**净优势全为负**；oracle 给独立兑现信息时暴露率 **0.960**。⟹ 37 号命题修正为"**判据的独立信息源**"（异地≠独立），原【猜想】按 U1 保留为退化情形。4 项结构测试。诚实边界：合成宏库、判据建模选择，只测对话优势三来源之一 |
@@ -108,8 +109,9 @@ x-s-mera/
 │   ├── s02_transfer_efficiency/  # S02：主次关系 + 能量传递率（1 脚本 + json + report.md）
 │   ├── s03_gain_curve/           # S03：支架增益曲线倒 U（1 脚本 + json + report.md）
 │   ├── s04_analytic_gain/        # S04：增益解析式与精确极值（1 脚本 + json + report.md）
-│   └── s05_b_range/              # S05：b 取值全域验证（1 脚本 + json + report.md）
-├── tests/                        # 510 项单元测试，全过（2026-12-08 实测 510 passed / 119 s）
+│   ├── s05_b_range/              # S05：b 取值全域验证（1 脚本 + json + report.md）
+│   └── s06_jaccard_composition/  # S06：Jaccard 串联复合律（1 脚本 + json + report.md）
+├── tests/                        # 514 项单元测试，全过（2026-12-08 实测 514 passed / 100 s）
 ├── docs/
 │   ├── experiment_manual.md      # 实验手册（§5 LE 耦合实验、§6 中继链实验）
 │   └── xs-framework/             # XS 框架理论文档集（37 篇，含 v3.1 主线与 v3.4 新增）
@@ -135,7 +137,7 @@ python -m venv .venv
 # source .venv/bin/activate && pip install -r requirements.txt   # Linux/macOS
 
 python experiments/sim_le_coupling.py     # 出图 + 分段统计摘要
-python -m pytest tests/ -v                # 510 tests（2026-12-08 实测全套 119 s）
+python -m pytest tests/ -v                # 514 tests（2026-12-08 实测全套 100 s）
 python experiments/r18_dual_constraint/r18_dual_constraint.py   # R18 主实验（仅标准库）
 python experiments/r19_bridge/r19_bridge.py                     # R19（仅标准库）
 python experiments/r21_constraint_specificity/r21_constraint_specificity.py  # R21（仅标准库）
@@ -152,6 +154,7 @@ python experiments/s02_transfer_efficiency/s02_transfer_efficiency.py  # S02 能
 python experiments/s03_gain_curve/s03_gain_curve.py  # S03 增益曲线倒 U（仅标准库）
 python experiments/s04_analytic_gain/s04_analytic_gain.py  # S04 增益解析式（仅标准库）
 python experiments/s05_b_range/s05_b_range.py  # S05 b 取值全域验证（仅标准库）
+python experiments/s06_jaccard_composition/s06_jaccard_composition.py  # S06 串联复合律（仅标准库）
 ```
 
 复现须知：
@@ -159,7 +162,7 @@ python experiments/s05_b_range/s05_b_range.py  # S05 b 取值全域验证（仅�
 - 需要 Python ≥ 3.10（依赖 `numpy>=2.0`）。
 - `tests/test_r3_case_upgrade.py` 含数据完整性校验（防回写漂移），耗时明显高于其余文件；
   只做快速自检可先跑 `python -m pytest tests/ -v -x --ignore=tests/test_r3_case_upgrade.py`。
-- 全套 **510 项**（2026-12-08 本地实测：`python -m pytest tests/ -q` → **510 passed in 118.98 s**，
+- 全套 **514 项**（2026-12-08 本地实测：`python -m pytest tests/ -q` → **514 passed in 99.92 s**，
   Python 3.13.12 / pytest 9.2.0 / numpy+matplotlib 依 requirements.txt；v1.6.63 为 505 项 / 101.91 s、
   v1.6.62 为 501 项 / 100.99 s、
   v1.6.61 为 497 项 / 98.03 s、
@@ -181,7 +184,7 @@ python experiments/s05_b_range/s05_b_range.py  # S05 b 取值全域验证（仅�
   串成四道合并门槛，任一 error 即阻断。
   本地等价验证：`python src/xs_trace_gate.py && python src/xs_formal_checks.py &&
   python src/xs_boundary_map_check.py && python -m pytest tests/ -q`，须全退出码 0。
-  **2026-12-08 本地实测：四道门全部 exit 0**（pytest 510 passed / 119 s）。
+  **2026-12-08 本地实测：四道门全部 exit 0**（pytest 514 passed / 100 s）。
   **GitHub Actions 云端复核已通过**：run `46855992307`（push 事件，HEAD `aabd81b`）
   job `gates` 全部 8 步 `success`——含三道校验器与 pytest。注：该次经 API 一次性更新
   refs/main，GitHub 只对最终 HEAD 触发一次 workflow，中间提交无独立绿标；checkout 的是
