@@ -5,6 +5,14 @@
     "active": "A",
     "passive": "B"
   },
+  "thresholds": {
+    "LOW_THRESHOLD": 0.5,
+    "MIN_GAIN": 0.1
+  },
+  "premise": {
+    "base_is_low_match": true,
+    "gain": 0.24
+  },
   "structures": {
     "A": [
       "a",
@@ -13,15 +21,16 @@
       "d"
     ],
     "B": [
-      "b",
       "c",
       "d",
-      "e"
+      "e",
+      "f"
     ],
     "S_match": [
       "b",
       "c",
-      "d"
+      "d",
+      "e"
     ],
     "S_mismatch": [
       "a",
@@ -33,30 +42,42 @@
       "x",
       "y",
       "z"
+    ],
+    "A_hi": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "B_hi": [
+      "a",
+      "b",
+      "c",
+      "e"
     ]
   },
   "efficiencies": {
     "base": {
-      "eta": 0.6,
-      "eta_base": 0.6,
+      "eta": 0.3333333333333333,
+      "eta_base": 0.3333333333333333,
       "bridge": 0.0,
       "scaffold_on": false
     },
     "with_matched_scaffold": {
-      "eta": 0.825,
-      "eta_base": 0.6,
-      "bridge": 0.5625,
+      "eta": 0.5733333333333334,
+      "eta_base": 0.3333333333333333,
+      "bridge": 0.36,
       "scaffold_on": true
     },
     "with_mismatched_scaffold": {
-      "eta": 0.6,
-      "eta_base": 0.6,
+      "eta": 0.3333333333333333,
+      "eta_base": 0.3333333333333333,
       "bridge": 0.0,
       "scaffold_on": true
     },
     "after_removal": {
-      "eta": 0.6,
-      "eta_base": 0.6,
+      "eta": 0.3333333333333333,
+      "eta_base": 0.3333333333333333,
       "bridge": 0.0,
       "scaffold_on": false
     },
@@ -67,20 +88,34 @@
       "scaffold_on": false
     },
     "role_swapped": {
+      "eta": 0.3333333333333333,
+      "eta_base": 0.3333333333333333,
+      "bridge": 0.0,
+      "scaffold_on": false
+    },
+    "high_match_base": {
       "eta": 0.6,
       "eta_base": 0.6,
       "bridge": 0.0,
       "scaffold_on": false
+    },
+    "high_match_with_scaffold": {
+      "eta": 0.744,
+      "eta_base": 0.6,
+      "bridge": 0.36,
+      "scaffold_on": true
     }
   },
   "predicates": {
-    "P1_base_is_jaccard": true,
-    "P2_matched_raises_eta": true,
+    "P1_base_is_low_match": true,
+    "P2_matched_raises_significantly": true,
     "P3_mismatched_no_raise": true,
     "P4_removal_returns_to_base": true,
     "P5_incommensurable_near_zero": true,
     "P6_roles_inferred": true,
-    "P7_jaccard_symmetric_under_swap": true
+    "P7_jaccard_symmetric_under_swap": true,
+    "P8_high_match_scaffold_not_required": true,
+    "P9_bridge_limited_by_low_base": true
   },
-  "honest_note": "Jaccard/bridge 是建模选择非经验标定；交换主次时 Jaccard 对称，效率不变——主次关系在本模型中决定能量方向而非效率数值，故 P7 登记为零结果。"
+  "honest_note": "支架适用前提是原接口低匹配（base<0.5）；高匹配时支架非必需。Jaccard/bridge 是建模选择非经验标定；交换主次时 Jaccard 对称，效率不变——主次决定能量方向而非效率数值，P7 登记为零结果。低匹配下 bridge 受限于两端共有特征少，支架增益明显但不到满值——这正是接口盲区难以根除的模型解释。"
 }

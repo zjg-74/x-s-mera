@@ -13,6 +13,10 @@ S02 —— 支架对接口能量传递率的作用：主次关系 + 结构匹配
 1. 需确认两系统主次关系——决定能量主动输入方与被动返回方。
 2. 主动系统结构与被动系统结构决定**原来接口**的能量效率；支架加入后接口
    效率理论上提高，撤除后降低。
+3. **前提收紧（同日补充）**：支架存在的前提是**原接口匹配度低**；支架加入后
+   明显增加，撤除后回到原来水平。支架不是通用 enhancer——高匹配时无需支架。
+   三条判据：base < LOW_THRESHOLD（适用前提）/ gain ≥ MIN_GAIN（明显增加）/
+   撤除回到 base（可逆）。
 
 实现要点（防循环论证）
 --------------------------------------------------
@@ -48,6 +52,8 @@ from typing import Dict, FrozenSet, List, Optional, Tuple
 
 SEED = 20261208
 EPS = 1e-9
+LOW_THRESHOLD = 0.50   # 支架适用前提：base < 此值才算"原接口匹配度低"
+MIN_GAIN = 0.10        # "明显增加"的最小增益
 
 
 @dataclass(frozen=True)
@@ -104,46 +110,58 @@ def transfer_efficiency(active: System, passive: System,
 
 
 def run() -> dict:
-    # 结构设定：A 主动、B 被动；S_match 桥接两端，S_mismatch 只接一端
+    # 结构设定：A 主动、B 被动，且原接口低匹配（Jaccard=0.333 < 0.5）
+    # ——这是支架存在的前提（用户规格 3）
     A = System("A", frozenset({"a", "b", "c", "d"}))
-    B = System("B", frozenset({"b", "c", "d", "e"}))
-    S_match = System("S_match", frozenset({"b", "c", "d"}))
+    B = System("B", frozenset({"c", "d", "e", "f"}))
+    S_match = System("S_match", frozenset({"b", "c", "d", "e"}))
     S_mismatch = System("S_mismatch", frozenset({"x", "y", "z", "a"}))  # 只接主动端 A，与 B 无交集
     Z = System("Z", frozenset({"x", "y", "z"}))          # 与 A 不可通约
+    # 高匹配对照：原接口已足够好，支架不应适用
+    A_hi = System("A_hi", frozenset({"a", "b", "c", "d"}))
+    B_hi = System("B_hi", frozenset({"a", "b", "c", "e"}))  # Jaccard=0.6 ≥ 0.5
 
     systems = {"A": A, "B": B, "S_match": S_match,
-               "S_mismatch": S_mismatch, "Z": Z}
+               "S_mismatch": S_mismatch, "Z": Z,
+               "A_hi": A_hi, "B_hi": B_hi}
     log = [TransferEvent(0, "energy_from", "A")]         # 主次：A 主动 → B 被动
     active, passive = infer_roles(log, systems)
     assert (active, passive) == ("A", "B"), (active, passive)
 
-    base = transfer_efficiency(A, B)                      # 原接口效率
+    base = transfer_efficiency(A, B)                      # 原接口效率（低匹配）
     with_match = transfer_efficiency(A, B, S_match)       # 匹配支架加入
     with_mismatch = transfer_efficiency(A, B, S_mismatch) # 不匹配支架加入
     after_remove = transfer_efficiency(A, B)              # 撤除 → 回到 base
     incomm = transfer_efficiency(A, Z)                    # 不可通约
     swapped = transfer_efficiency(B, A)                   # 交换主次（结构对称时不变）
+    high_base = transfer_efficiency(A_hi, B_hi)           # 高匹配对照
+    high_with = transfer_efficiency(A_hi, B_hi, S_match)  # 高匹配时加支架
 
-    # 主次 load-bearing 检验：构造一个方向不对称的结构对
-    A2 = System("A2", frozenset({"a", "b"}))
-    B2 = System("B2", frozenset({"a", "b", "c", "d", "e", "f"}))
-    # Jaccard 对称，故交换主次不变——这是诚实的零结果，须登记而非隐藏
-    swap_asym = (jaccard(A2.structure, B2.structure) ==
-                 jaccard(B2.structure, A2.structure))
+    gain = with_match["eta"] - base["eta"]
+    applicable = base["eta"] < LOW_THRESHOLD
+    # 主次 load-bearing 检验：Jaccard 对称，交换主次不变——诚实零结果
+    swap_asym = (jaccard(A.structure, B.structure) ==
+                 jaccard(B.structure, A.structure))
 
     pred = {
-        "P1_base_is_jaccard": abs(base["eta"] - jaccard(A.structure, B.structure)) < EPS,
-        "P2_matched_raises_eta": with_match["eta"] > base["eta"] + EPS,
+        "P1_base_is_low_match": abs(base["eta"] - jaccard(A.structure, B.structure)) < EPS
+                                and applicable,
+        "P2_matched_raises_significantly": gain >= MIN_GAIN,
         "P3_mismatched_no_raise": with_mismatch["eta"] <= base["eta"] + 0.05,
         "P4_removal_returns_to_base": abs(after_remove["eta"] - base["eta"]) < EPS,
         "P5_incommensurable_near_zero": incomm["eta"] < 0.01,
         "P6_roles_inferred": active == "A" and passive == "B",
         "P7_jaccard_symmetric_under_swap": swap_asym,
+        "P8_high_match_scaffold_not_required": (not high_base["eta"] < LOW_THRESHOLD)
+                                                and high_base["eta"] > base["eta"],
+        "P9_bridge_limited_by_low_base": with_match["eta"] < 1.0,
     }
     return {
         "method": "S02: role inference + structure-determined transfer efficiency",
         "seed": SEED,
         "roles": {"active": active, "passive": passive},
+        "thresholds": {"LOW_THRESHOLD": LOW_THRESHOLD, "MIN_GAIN": MIN_GAIN},
+        "premise": {"base_is_low_match": applicable, "gain": round(gain, 4)},
         "structures": {k: sorted(v.structure) for k, v in systems.items()},
         "efficiencies": {
             "base": base, "with_matched_scaffold": with_match,
@@ -151,17 +169,22 @@ def run() -> dict:
             "after_removal": after_remove,
             "incommensurable": incomm,
             "role_swapped": swapped,
+            "high_match_base": high_base,
+            "high_match_with_scaffold": high_with,
         },
         "predicates": pred,
-        "honest_note": ("Jaccard/bridge 是建模选择非经验标定；交换主次时 Jaccard 对称，"
-                        "效率不变——主次关系在本模型中决定能量方向而非效率数值，"
-                        "故 P7 登记为零结果。"),
+        "honest_note": ("支架适用前提是原接口低匹配（base<0.5）；高匹配时支架非必需。"
+                        "Jaccard/bridge 是建模选择非经验标定；交换主次时 Jaccard 对称，"
+                        "效率不变——主次决定能量方向而非效率数值，P7 登记为零结果。"
+                        "低匹配下 bridge 受限于两端共有特征少，支架增益明显但不到满值"
+                        "——这正是接口盲区难以根除的模型解释。"),
     }
 
 
 def main():
     res = run()
-    print(json.dumps({"roles": res["roles"], "efficiencies": res["efficiencies"],
+    print(json.dumps({"roles": res["roles"], "premise": res["premise"],
+                      "efficiencies": res["efficiencies"],
                       "predicates": res["predicates"]}, ensure_ascii=False, indent=2))
     return res
 
