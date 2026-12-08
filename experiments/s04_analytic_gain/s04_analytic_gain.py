@@ -5,29 +5,43 @@ S04 —— 支架增益函数的解析猜想与精确极值
 承接 S03（穷举得 gain_max(base) 倒 U 曲线）、用户猜想（2026-12-08）
 "函数关系可以猜想一下吗？"
 
-解析推导（本实验验证）
+解析推导（v1.6.65 改用交集/并集基数；原 n,k 写法保留为等价注记）
 --------------------------------------------------
-S02 模型：eta_base = Jaccard(A,B)，bridge = Jaccard(A,S)×Jaccard(B,S)，
-gain = (1 − eta_base) × bridge。
+记号：c = |A∩B|（交集基数），u = |A∪B|（并集基数），等大集合 |A|=|B|=n。
 
-设 |A|=|B|=n、共享 k 个特征，则 base = k/(2n−k)。S03 穷举显示最优支架
-恒为 S = A∪B（取满全部特征），此时两个 Jaccard 均 = n/(2n−k)，故
+第 0 步（容斥原理，集合恒等式）：
+    u = |A| + |B| − |A∩B| = 2n − c                    …(I)
+第 1 步（Jaccard 定义 = 交/并）：
+    b ≡ base = |A∩B| / |A∪B| = c/u                    …(II)
+第 2 步（最优支架 S = A∪B，S03 穷举确认）：
+    A∩S = A,  A∪S = S = A∪B
+    Jaccard(A,S) = |A∩S|/|A∪S| = n/u       （同理 Jaccard(B,S)=n/u）
+    bridge = (n/u)²                                   …(III)
+第 3 步（n 消去——关键一步，纯由 (I)(II) 得）：
+    由 (I): c = 2n − u；代入 (II): b = (2n−u)/u = 2n/u − 1
+    ⟹ n/u = (1+b)/2                                   …(IV)
+    注意 (IV) 不含 n——n 消掉是容斥恒等式的必然，不是代数技巧。
+第 4 步（合流）：
+    bridge_max = (n/u)² = ((1+b)/2)²
+    gain_max(b) = (1−b) × bridge_max
+                = (1−b)(1+b)²/4                       …(V)
 
-    bridge_max = [n/(2n−k)]²
-
-由 base = k/(2n−k) 解出 2n−k = 2n/(1+base)，代入得
-
-    bridge_max = ((1 + base)/2)²          ← 与 n 无关
-
-于是
-
-    gain_max(base) = (1 − base) × ((1+base)/2)²
-                   = (1 − base)(1 + base)² / 4
+等价的旧写法（保留对照）：设共享 k=c，则 u=2n−k，b=k/(2n−k)，
+bridge=[n/(2n−k)]²，由 2n−k=2n/(1+b) 得同式。(V) 只依赖交并比 c/u，
+不依赖 n 的具体值——这解释了 S04 早先发现的"与 n 无关"。
 
 一阶导：g'(b) = (1+b)(1−3b)/4，唯一内点零点 b = 1/3，
     g(1/3) = (2/3)(4/3)²/4 = 8/27 ≈ 0.296296
 
 二阶：g''(1/3) < 0 ⟹ 极大。
+
+集合论推理的辖域（必须限定）
+--------------------------------------------------
+(V) 的推导只用到三步集合事实：容斥原理、Jaccard 定义、支架取 A∪B。
+前两步是集合论恒等式，无条件成立；第三步是 S02/S03 的建模选择
+（最优支架=全集），换掉它函数形式变。另两套工程交集算法
+（a9 的 Σmin(pᵢ,qᵢ)、内核的高斯核 exp(−r²/2σ²)）**不满足 (I)(II) 的
+离散基数结构**，本推导不适用于它们——不可把 (V) 外推到那两套 d。
 
 对 S03 的更正（本实验登记）
 --------------------------------------------------
@@ -59,6 +73,30 @@ PEAK_BASE = 1.0 / 3.0
 PEAK_GAIN = 8.0 / 27.0
 
 
+# ------------------------------------------------------------ 集合论基元
+def union_card(n: int, c: int) -> int:
+    """容斥原理：|A∪B| = |A| + |B| − |A∩B| = 2n − c（等大集合）。"""
+    return 2 * n - c
+
+
+def jaccard_from_cu(c: int, u: int) -> float:
+    """Jaccard = 交集基数 / 并集基数 = c/u。"""
+    return c / u if u else 0.0
+
+
+def n_over_u_identity(n: int, c: int) -> tuple:
+    """验证核心恒等式 (IV)：n/u = (1+b)/2，其中 u=2n−c, b=c/u。"""
+    u = union_card(n, c)
+    b = jaccard_from_cu(c, u)
+    return n / u, (1.0 + b) / 2.0
+
+
+def set_bridge(n: int, c: int) -> float:
+    """由集合基数直接算 bridge：S=A∪B ⟹ bridge=(n/u)²（推导 (III)）。"""
+    u = union_card(n, c)
+    return (n / u) ** 2
+
+
 def analytic_gain(base: float) -> float:
     """解析猜想：gain_max(base) = (1−base)(1+base)²/4。"""
     return (1.0 - base) * (1.0 + base) ** 2 / 4.0
@@ -75,6 +113,25 @@ def second_derivative(base: float) -> float:
 
 
 def run() -> dict:
+    # 0) 集合论恒等式验证：u=2n−c、n/u=(1+b)/2、bridge=(n/u)²，全域扫
+    set_checks = []
+    for n in range(1, 31):
+        for c in range(0, n + 1):
+            u = union_card(n, c)
+            b = jaccard_from_cu(c, u)
+            lhs, rhs = n_over_u_identity(n, c)
+            set_checks.append({
+                "n": n, "c": c, "u": u,
+                "union_ok": (u == 2 * n - c),
+                "identity_err": abs(lhs - rhs),
+                "bridge_via_cu": set_bridge(n, c),
+                "bridge_via_b": ((1.0 + b) / 2.0) ** 2,
+            })
+    max_identity_err = max(r["identity_err"] for r in set_checks)
+    max_bridge_err = max(abs(r["bridge_via_cu"] - r["bridge_via_b"])
+                         for r in set_checks)
+    all_union_ok = all(r["union_ok"] for r in set_checks)
+
     # 1) 解析式逐点吻合 S03 穷举（多个 n）
     fits = []
     for n in (4, 5, 6, 7, 8):
@@ -102,6 +159,9 @@ def run() -> dict:
                      "coincide": abs(discrete_peak["base"] - nearest["base"]) < TOL})
 
     pred = {
+        "P0_union_identity_holds": all_union_ok,
+        "P0b_n_over_u_identity": max_identity_err < TOL,
+        "P0c_bridge_from_cu_equals_bridge_from_b": max_bridge_err < TOL,
         "P1_analytic_fits_all_n": all(f["fits"] for f in fits),
         "P2_derivative_zero_at_third": abs(peak_check["d_at_peak"]) < TOL,
         "P3_second_derivative_negative": peak_check["dd_at_peak"] < 0,
@@ -111,8 +171,21 @@ def run() -> dict:
         "P6_discrete_peak_is_nearest_grid": all(g["coincide"] for g in grid),
     }
     return {
-        "method": "S04: analytic closed form for scaffold gain curve",
+        "method": "S04: set-theoretic derivation (c=|A∩B|, u=|A∪B|) of scaffold gain",
         "formula": "gain_max(b) = (1-b)(1+b)^2/4",
+        "derivation_chain": [
+            "u = |A∪B| = 2n − c  (inclusion-exclusion)",
+            "b = c/u  (Jaccard = intersection/union)",
+            "S = A∪B ⟹ Jaccard(A,S) = n/u ⟹ bridge = (n/u)²",
+            "b = (2n−u)/u ⟹ n/u = (1+b)/2  (n cancels)",
+            "gain = (1−b)·bridge = (1−b)(1+b)²/4",
+        ],
+        "set_theoretic_check": {
+            "n_range": "1..30", "points": len(set_checks),
+            "max_identity_err": max_identity_err,
+            "max_bridge_err": max_bridge_err,
+            "union_identity_all_ok": all_union_ok,
+        },
         "peak": {"base": PEAK_BASE, "gain": PEAK_GAIN,
                  "gain_str": "8/27"},
         "fits": fits,
@@ -129,7 +202,10 @@ def run() -> dict:
 
 def main():
     res = run()
-    print(json.dumps({"formula": res["formula"], "peak": res["peak"],
+    print(json.dumps({"formula": res["formula"],
+                      "derivation_chain": res["derivation_chain"],
+                      "set_theoretic_check": res["set_theoretic_check"],
+                      "peak": res["peak"],
                       "fits": res["fits"], "discrete_grid": res["discrete_grid"],
                       "predicates": res["predicates"],
                       "correction_to_S03": res["correction_to_S03"]},

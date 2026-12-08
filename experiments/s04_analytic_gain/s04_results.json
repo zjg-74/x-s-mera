@@ -1,6 +1,20 @@
 {
-  "method": "S04: analytic closed form for scaffold gain curve",
+  "method": "S04: set-theoretic derivation (c=|A∩B|, u=|A∪B|) of scaffold gain",
   "formula": "gain_max(b) = (1-b)(1+b)^2/4",
+  "derivation_chain": [
+    "u = |A∪B| = 2n − c  (inclusion-exclusion)",
+    "b = c/u  (Jaccard = intersection/union)",
+    "S = A∪B ⟹ Jaccard(A,S) = n/u ⟹ bridge = (n/u)²",
+    "b = (2n−u)/u ⟹ n/u = (1+b)/2  (n cancels)",
+    "gain = (1−b)·bridge = (1−b)(1+b)²/4"
+  ],
+  "set_theoretic_check": {
+    "n_range": "1..30",
+    "points": 495,
+    "max_identity_err": 1.1102230246251565e-16,
+    "max_bridge_err": 2.220446049250313e-16,
+    "union_identity_all_ok": true
+  },
   "peak": {
     "base": 0.3333333333333333,
     "gain": 0.2962962962962963,
@@ -73,6 +87,9 @@
     }
   ],
   "predicates": {
+    "P0_union_identity_holds": true,
+    "P0b_n_over_u_identity": true,
+    "P0c_bridge_from_cu_equals_bridge_from_b": true,
     "P1_analytic_fits_all_n": true,
     "P2_derivative_zero_at_third": true,
     "P3_second_derivative_negative": true,
